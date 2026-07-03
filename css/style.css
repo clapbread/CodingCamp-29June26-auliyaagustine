@@ -1,0 +1,113 @@
+/* ============================================================
+   CSS CUSTOM PROPERTIES — THEME TOKENS (Task 2.1)
+   ============================================================ */
+
+:root {
+  /* Light theme tokens */
+  --bg-primary:     #ffffff;
+  --bg-secondary:   #f5f5f5;
+  --text-primary:   #1a1a1a;
+  --text-secondary: #555555;
+  --accent:         #4f6ef7;
+  --border:         #dddddd;
+  --shadow:         rgba(0, 0, 0, 0.08);
+  --danger:         #e53e3e;
+  --success:        #38a169;
+}
+
+[data-theme="dark"] {
+  --bg-primary:     #00004a;
+  --bg-secondary:   #16213e;
+  --text-primary:   #ffd4d4;
+  --text-secondary: #aaaaaa;
+  --accent:         #7b8ff7;
+  --border:         #333355;
+  --shadow:         rgba(0, 0, 0, 0.4);
+  --danger:         #fc8181;
+  --success:        #68d391;
+}
+
+/* ============================================================
+   RESPONSIVE GRID LAYOUT & WIDGET CARD STYLES (Task 2.2)
+   Requirements: NFR-3
+   ============================================================ */
+
+/* ── Base reset / body ──────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+/* ── Dashboard container ────────────────────────────────── */
+/*
+ * Mobile-first: single column by default (< 768px).
+ * The greeting widget always spans full width.
+ * Timer and Links sit side-by-side at ≥ 768px.
+ * Todo spans the full width at all breakpoints.
+ */
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "greeting"
+    "timer"
+    "links"
+    "todo";
+  gap: 1rem;
+  width: 100%;
+}
+
+/* ── Grid area assignments ──────────────────────────────── */
+.greeting-widget { grid-area: greeting; }
+.timer-widget    { grid-area: timer; }
+.links-widget    { grid-area: links; }
+.todo-widget     { grid-area: todo; }
+
+/* ── Widget card base styles ────────────────────────────── */
+/*
+ * All colour/decoration values reference CSS custom properties
+ * only — no hard-coded colour literals below this point.
+ */
+.widget-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px var(--shadow);
+  padding: 1.5rem;
+}
+
+/* ── Tablet / desktop layout: ≥ 768px ───────────────────── */
+@media (min-width: 768px) {
+  .dashboard {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "greeting greeting"
+      "timer    links"
+      "todo     todo";
+  }
+}
+
+/* ── Wide layout: ≥ 1200px ──────────────────────────────── */
+@media (min-width: 1200px) {
+  .dashboard {
+    max-width: 1200px;
+    margin-inline: auto;
+    gap: 1.5rem;
+    padding-inline: 2rem;
+  }
+
+  body {
+    padding: 2rem;
+  }
+}

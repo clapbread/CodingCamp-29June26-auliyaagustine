@@ -1,0 +1,16 @@
+{
+  "name": "todo-life-dashboard",
+  "version": "1.0.0",
+  "description": "Zero-dependency single-page productivity dashboard",
+  "type": "module",
+  "scripts": {
+    "test": "vitest --run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "vitest": "2.1.9",
+    "jsdom": "25.0.1",
+    "@vitest/coverage-v8": "2.1.9",
+    "fast-check": "3.22.0"
+  }
+}
